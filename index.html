@@ -55,7 +55,27 @@
 <ul class="security-list"><li>DOI and reference metadata checks using permitted scholarly metadata services.</li><li>Similarity comparisons only against legally accessible sources; similarity is not a plagiarism verdict.</li><li>No claim of Turnitin equivalence or access to Turnitin's private submission database.</li><li>AI-writing detection will not be presented as proof of AI authorship or misconduct.</li><li>Every journal metric and source-dependent result will carry a date and provenance.</li></ul>
 </section>
 </section>
-\n<section class="features">
+\n
+<section class="module" id="account-storage" style="margin-top:20px">
+  <span class="status">SUPABASE CONNECTION</span>
+  <h2>Account & private manuscript storage</h2>
+  <p class="sub">Sign in to upload files to your private account. Only your authenticated account should be able to access its own files.</p>
+  <div id="authStatus" class="module-note" aria-live="polite">Not signed in.</div>
+  <div id="authControls">
+    <div class="field"><label for="authEmail">Email</label><input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com"></div>
+    <div class="field"><label for="authPassword">Password</label><input id="authPassword" type="password" autocomplete="current-password" placeholder="At least 8 characters"></div>
+    <div class="module-actions"><button class="btn" id="signIn" type="button">Sign in</button><button class="btn secondary" id="signUp" type="button">Create account</button></div>
+  </div>
+  <div id="storageControls" hidden>
+    <div class="field"><label for="secureTitle">Manuscript title</label><input id="secureTitle" maxlength="500" placeholder="Full manuscript title"></div>
+    <div class="field"><label for="secureArea">Research area</label><input id="secureArea" maxlength="200" placeholder="e.g. Crop science"></div>
+    <div class="field"><label for="secureFile">Manuscript / supplementary file</label><input id="secureFile" type="file" accept=".pdf,.doc,.docx,.txt,.csv,.xlsx,.png,.jpg,.jpeg,.tif,.tiff"></div>
+    <div class="module-actions"><button class="btn" id="secureUpload" type="button">Upload privately</button><button class="btn secondary" id="signOut" type="button">Sign out</button></div>
+    <h3 style="font-size:15px;margin:20px 0 8px">Your uploaded files</h3>
+    <div id="myManuscripts" class="mini" aria-live="polite">No files loaded.</div>
+  </div>
+  <div class="notice"><b>Important:</b> Use test documents only until you have tested account isolation with two accounts, deletion, backups and your privacy process. Never upload sensitive or confidential research at this stage.</div>
+</section>\n<section class="features">
 <div class="feature">🔎<b>Citation & reference checks</b><p>Planned: DOI resolution, missing references and citation consistency using trusted metadata sources.</p></div>
 <div class="feature">🎯<b>Journal scope matching</b><p>Planned: explainable relevance estimates with journal-scope evidence — not acceptance probabilities.</p></div>
 <div class="feature">🛡️<b>Integrity & privacy</b><p>Planned: transparent similarity checks, secure file handling and user-controlled deletion.</p></div>
