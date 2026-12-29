@@ -8,9 +8,13 @@ PeerReview AI is intended to help authors prepare manuscripts for journal submis
 ## Current status
 
 - Responsive static landing page and manuscript-preparation interface.
+- Added interface modules for AI manuscript review, journal intelligence, and secure cloud storage (integration placeholders only).
 - Four review perspectives are described: methods/design, data/statistics, novelty/literature, and associate-editor screening.
 - Users can select manuscript/supporting files in the browser and preview a static checklist.
-- **No files are uploaded or transmitted. No AI review, journal matching, citation verification, similarity scan, or journal-metric lookup is connected yet.**
+- **No files are uploaded or transmitted. No AI review, journal matching, citation verification, similarity scan, secure cloud storage, or journal-metric lookup is connected yet.**
+- The AI review module currently presents review-depth controls but does not call an AI model.
+- The journal intelligence module presents the intended metadata fields but does not query live journal databases.
+- The secure-storage module documents the planned safeguards but does not store files or provide accounts.
 
 ## Important limitations
 
@@ -19,6 +23,17 @@ PeerReview AI is intended to help authors prepare manuscripts for journal submis
 - Journal scope fit is a relevance estimate, not an acceptance probability.
 - Scopus coverage, Journal Impact Factor, CiteScore, acceptance rates and editorial timelines must be sourced, dated and clearly labelled. Do not invent unavailable metrics. Scopus and Clarivate data may require licensed access.
 - OpenAlex/Crossref metadata can assist discovery and DOI/reference checks; presence in those databases is not proof of Scopus indexing or journal quality.
+
+## Newly added interface modules
+
+### AI manuscript review
+The frontend now includes a review-depth selector and optional reviewer instructions. The intended report should separate major and minor concerns, cite manuscript sections/evidence, identify uncertainty, and provide actionable revision priorities across methods/design, statistics/data, novelty/literature, and editorial screening. This is not yet connected to an AI provider.
+
+### Journal intelligence
+The frontend now outlines publisher preference and key journal facts: Scopus status, quartile/category/year, Impact Factor, CiteScore, and review/acceptance timelines. No live search is performed. Every returned fact must include source, coverage year and retrieval date; unverified metrics must remain explicitly unavailable.
+
+### Secure cloud storage
+The frontend now documents the intended security model: authenticated owner-only access, authorization checks, encryption in transit/at rest, private objects, short-lived signed URLs, file validation, malware scanning, retention controls, verified deletion, and transparent quotas. These safeguards are not implemented by the static page.
 
 ## Production architecture still required
 
